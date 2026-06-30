@@ -1,26 +1,344 @@
 @import "tailwindcss";
 
+/* ---------- ROOT ---------- */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050505;
+  --foreground: #ffffff;
+  --primary: #00ff88;
+  --danger: #ff2d55;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
+  overflow-x: hidden;
   font-family: Arial, Helvetica, sans-serif;
+  cursor: none;
+}
+
+/* ---------- Selection ---------- */
+
+::selection {
+  background: #00ff88;
+  color: black;
+}
+
+/* ---------- Scrollbar ---------- */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: black;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to bottom,
+    #00ff88,
+    #00aa55
+  );
+  border-radius: 20px;
+}
+
+/* ---------- Scanner ---------- */
+
+@keyframes scanner {
+
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(100vh);
+  }
+
+}
+
+/* ---------- Glow ---------- */
+
+.glow-green {
+
+  box-shadow:
+    0 0 20px rgba(0,255,120,.4),
+    0 0 60px rgba(0,255,120,.2);
+
+}
+
+.glow-red {
+
+  box-shadow:
+    0 0 20px rgba(255,40,40,.5),
+    0 0 80px rgba(255,40,40,.25);
+
+}
+
+/* ---------- Glass ---------- */
+
+.glass{
+
+  backdrop-filter: blur(14px);
+
+  background: rgba(255,255,255,.05);
+
+  border:1px solid rgba(255,255,255,.08);
+
+}
+
+/* ---------- Animations ---------- */
+
+.fade-up{
+
+  animation:fadeUp .8s ease forwards;
+
+}
+
+@keyframes fadeUp{
+
+  from{
+
+    opacity:0;
+
+    transform:translateY(50px);
+
+  }
+
+  to{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+  }
+
+}
+
+/* ---------- Noise Overlay ---------- */
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+inset:0;
+
+pointer-events:none;
+
+opacity:.025;
+
+background-image:url("https://www.transparenttextures.com/patterns/asfalt-dark.png");
+
+z-index:999;
+
+}
+
+/* ---------- Grid ---------- */
+
+.grid-bg{
+
+background-image:
+
+linear-gradient(rgba(0,255,120,.05) 1px, transparent 1px),
+
+linear-gradient(90deg, rgba(0,255,120,.05) 1px, transparent 1px);
+
+background-size:60px 60px;
+
+}
+
+/* ---------- Neon ---------- */
+
+.neon{
+
+color:#00ff88;
+
+text-shadow:
+
+0 0 8px #00ff88,
+
+0 0 20px #00ff88;
+
+}
+
+/* ---------- Buttons ---------- */
+
+button{
+
+transition:.35s;
+
+}
+
+button:hover{
+
+transform:translateY(-3px);
+
+}
+@keyframes spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+h1,
+h2,
+h3,
+.logo,
+.hero-title {
+  font-family: var(--font-heading);
+}
+
+body,
+p,
+button,
+a,
+span {
+  font-family: var(--font-body);
+}
+/* ======================= */
+/* Animated Grid */
+/* ======================= */
+
+.grid-layer{
+
+position:absolute;
+
+inset:0;
+
+background-image:
+linear-gradient(rgba(0,255,136,.07) 1px,transparent 1px),
+linear-gradient(90deg,rgba(0,255,136,.07) 1px,transparent 1px);
+
+background-size:55px 55px;
+
+animation:gridMove 15s linear infinite;
+
+opacity:.3;
+
+}
+
+@keyframes gridMove{
+
+from{
+
+transform:translateY(0px);
+
+}
+
+to{
+
+transform:translateY(55px);
+
+}
+
+}
+
+/* ======================= */
+/* Noise */
+/* ======================= */
+
+.noise-layer{
+
+position:absolute;
+
+inset:0;
+
+opacity:.03;
+
+pointer-events:none;
+
+background-image:
+radial-gradient(circle,#fff 1px,transparent 1px);
+
+background-size:20px 20px;
+
+animation:noise 0.4s steps(4) infinite;
+
+}
+
+@keyframes noise{
+
+0%{
+
+transform:translate(0);
+
+}
+
+25%{
+
+transform:translate(2px,-1px);
+
+}
+
+50%{
+
+transform:translate(-1px,2px);
+
+}
+
+75%{
+
+transform:translate(1px,1px);
+
+}
+
+100%{
+
+transform:translate(0);
+
+}
+
+}
+
+/* ======================= */
+/* Scanlines */
+/* ======================= */
+
+.scan-layer{
+
+position:absolute;
+
+inset:0;
+
+pointer-events:none;
+
+opacity:.08;
+
+background-image:
+repeating-linear-gradient(
+to bottom,
+transparent 0,
+transparent 3px,
+rgba(255,255,255,.15) 4px);
+
+}
+
+/* ======================= */
+/* Pulse */
+/* ======================= */
+
+@keyframes pulseGlow{
+
+0%,100%{
+
+opacity:.08;
+
+}
+
+50%{
+
+opacity:.18;
+
+}
+
 }
